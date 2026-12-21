@@ -12,6 +12,32 @@ A C# **Windows Forms (.NET Framework 4.7.2)** desktop application built with **A
 - **Sell / POS (`SellOrederForm`):** Look up items from `RecordTable`, validate stock, manage a cart, deduct sold quantities, and save orders to `OrdersTable`.
 - **Sales & Inventory Reports (`ReportForm`):** View **Daily Sales**, **Sales by Date Range**, and **Low Stock Items** (`Quantity <= 10`) with live summary totals.
 
+## Screenshots
+
+### Login (`Form1`)
+![Login Screen](docs/screenshots/01-login.png)
+
+### Main Menu (`MainForm`)
+![Main Menu](docs/screenshots/02-main-menu.png)
+
+### Account Management (`AccountForm`)
+![Account Management](docs/screenshots/03-account-management.png)
+
+### Manage Items — Record Item (`ManageForm`)
+![Manage Items - Record Item](docs/screenshots/04-manage-items-add.png)
+
+### Manage Items — Update / Delete Item (`ManageForm`)
+![Manage Items - Update / Delete Item](docs/screenshots/05-manage-items-update.png)
+
+### View Inventory Records (`ViewForm`)
+![View Inventory Records](docs/screenshots/06-view-records.png)
+
+### Point of Sale / Sell Order (`SellOrederForm`)
+![Sell Order / POS](docs/screenshots/07-sell-order.png)
+
+### Sales & Inventory Reports (`ReportForm`)
+![Sales and Inventory Reports](docs/screenshots/08-reports.png)
+
 ## Database Tables
 
 Defined in `SupermarketManagementSystem/DatabaseSetup.sql`:
