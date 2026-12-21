@@ -72,7 +72,7 @@ namespace SupermarketManagementSystem
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(302, 35);
             this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "Sales & Inventory Reports";
+            this.lblTitle.Text = "Sales && Inventory Reports";
             // 
             // panelControls
             // 
