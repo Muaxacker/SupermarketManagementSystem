@@ -15,12 +15,19 @@ namespace SupermarketManagementSystem
             InitializeComponent();
         }
 
-        // ADD: Insert a new user into LoginTable (UserID is auto-generated)
+        // ADD: Insert a new user into LoginTable with the UserID typed by the user
         private void btnAddAccount_Click(object sender, EventArgs e)
         {
-            if (txtAddUserName.Text.Trim() == "" || txtAddPassword.Text == "")
+            if (txtAddUserId.Text.Trim() == "" || txtAddUserName.Text.Trim() == "" || txtAddPassword.Text == "")
             {
-                MessageBox.Show("Please enter User Name and Password.");
+                MessageBox.Show("Please enter User ID, User Name, and Password.");
+                return;
+            }
+
+            if (!int.TryParse(txtAddUserId.Text.Trim(), out int userId))
+            {
+                MessageBox.Show("User ID must be a number.");
+                txtAddUserId.Focus();
                 return;
             }
 
@@ -30,18 +37,20 @@ namespace SupermarketManagementSystem
                 {
                     conn.Open();
 
-                    string sql = "INSERT INTO LoginTable (Username, Password) VALUES (@username, @password); SELECT SCOPE_IDENTITY();";
+                    string sql = "INSERT INTO LoginTable (UserID, Username, Password) VALUES (@id, @username, @password)";
                     SqlCommand cmd = new SqlCommand(sql, conn);
+                    cmd.Parameters.AddWithValue("@id", userId);
                     cmd.Parameters.AddWithValue("@username", txtAddUserName.Text.Trim());
                     cmd.Parameters.AddWithValue("@password", txtAddPassword.Text);
 
-                    object newId = cmd.ExecuteScalar();
-                    txtAddUserId.Text = newId.ToString();
+                    cmd.ExecuteNonQuery();
                 }
 
-                MessageBox.Show("Account added successfully! User ID: " + txtAddUserId.Text);
+                MessageBox.Show("Account added successfully! User ID: " + userId);
+                txtAddUserId.Clear();
                 txtAddUserName.Clear();
                 txtAddPassword.Clear();
+                txtAddUserId.Focus();
             }
             catch (Exception ex)
             {
@@ -194,6 +203,11 @@ namespace SupermarketManagementSystem
             txtSearchPassword.Clear();
             txtNewPassword.Clear();
             txtConfirmPassword.Clear();
+        }
+
+        private void panelAddCard_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

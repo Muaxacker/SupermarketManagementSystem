@@ -7,7 +7,7 @@
 IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'LoginTable')
 BEGIN
     CREATE TABLE LoginTable (
-        UserID INT IDENTITY(1,1) PRIMARY KEY,
+        UserID INT PRIMARY KEY,
         Username VARCHAR(50) NOT NULL UNIQUE,
         Password VARCHAR(100) NOT NULL
     );
@@ -50,8 +50,8 @@ GO
 -- 4. Seed Default Administrator Account
 IF NOT EXISTS (SELECT * FROM LoginTable WHERE Username = 'admin')
 BEGIN
-    INSERT INTO LoginTable (Username, Password)
-    VALUES ('admin', 'admin');
+    INSERT INTO LoginTable (UserID, Username, Password)
+    VALUES (1, 'admin', 'admin');
     PRINT 'Default administrator account seeded (admin / admin).';
 END
 GO
